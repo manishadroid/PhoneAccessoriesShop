@@ -1,0 +1,17 @@
+# PhoneAccessoriesShop security rules
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Internal folders and helper files cannot be opened from a browser
+    RewriteRule ^(config|includes|database)(/|$) - [F,NC]
+    RewriteRule ^api/items/_ - [F,NC]
+
+    # Hide dotfiles (.well-known stays open for SSL certificate checks)
+    RewriteRule (^|/)\.(?!well-known/) - [F]
+
+    # uploads/ serves images only and never runs scripts
+    RewriteRule ^uploads/.*\.(php[0-9]*|phtml|phar) - [F,NC]
+    RewriteRule ^uploads/(?!.*\.(jpe?g|png|gif|webp)$). - [F,NC]
+</IfModule>
